@@ -1,0 +1,88 @@
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="pt-3 pb-2 mb-4 border-bottom">
+    <h2 class="fw-bold text-dark mb-0">
+        <i class="bi bi-info-circle-fill text-muted me-2"></i>Hakkımızda & İletişim
+    </h2>
+    <small class="text-muted">Proje teknik detayları ve yönetim paneli iletişim kanalı</small>
+</div>
+
+<div class="row g-4">
+    <!-- Proje Hakkında Kartı -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+            <h4 class="fw-bold text-dark mb-3">
+                <i class="bi bi-cpu-fill text-primary me-2"></i>Proje Hakkında
+            </h4>
+            <p class="text-secondary mb-4" style="line-height: 1.6;">
+                Bu uygulama, İstanbul Arel Üniversitesi Mühendislik-Mimarlık Fakültesi bünyesinde, modern web mimarilerini ve katmanlı yapıyı uygulamalı olarak göstermek amacıyla geliştirilmiş 5 sayfalık bir dönem sonu projesidir.
+            </p>
+            
+            <h6 class="fw-bold text-secondary small text-uppercase mb-3">Kullanılan Teknolojiler</h6>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-code-slash text-danger me-1"></i> ASP.NET Core MVC (9.0)
+                </span>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-database-fill text-info me-1"></i> SQLite Database
+                </span>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-bootstrap-fill me-1" style="color: #7952b3;"></i> Bootstrap 5.3
+                </span>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-shield-check text-success me-1"></i> Session Auth
+                </span>
+                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill">
+                    <i class="bi bi-envelope-check-fill text-warning me-1"></i> Formspree API
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- İletişim Formu Kartı (BEYAZ İKONLAR VE KOYU KUTULAR) -->
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+            <h4 class="fw-bold text-dark mb-3">
+                <i class="bi bi-envelope-paper-fill text-success me-2"></i>İletişim Portalı
+            </h4>
+            <p class="text-muted small mb-4">Aşağıdaki formu kullanarak sistem yöneticisine doğrudan e-posta gönderebilirsiniz kanka.</p>
+            
+            <form action="https://formspree.io/f/senin_form_id_buraya" method="POST">
+                
+                <!-- Ad Soyad -->
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary">Adınız Soyadınız</label>
+                    <div class="input-group">
+                        <!-- bg-dark ile kutuyu koyulaştırdık, text-white ile ikonu beyaz yaptık kanka -->
+                        <span class="input-group-text bg-dark text-white border-0 rounded-start-3"><i class="bi bi-person-fill"></i></span>
+                        <input type="text" name="name" class="form-control bg-light border-0 rounded-end-3 fs-6" placeholder="Furkan S." required>
+                    </div>
+                </div>
+                
+                <!-- E-posta -->
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary">E-Posta Adresiniz</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-white border-0 rounded-start-3"><i class="bi bi-envelope-at-fill"></i></span>
+                        <input type="email" name="_replyto" class="form-control bg-light border-0 rounded-end-3 fs-6" placeholder="ornek@arel.edu.tr" required>
+                    </div>
+                </div>
+                
+                <!-- Mesaj -->
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-secondary">Mesajınız</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-white border-0 rounded-start-3 align-items-start pt-2.5"><i class="bi bi-chat-left-text-fill"></i></span>
+                        <textarea name="message" class="form-control bg-light border-0 rounded-end-3 fs-6" placeholder="Mesajınızı buraya yazın kanka..." rows="3" required></textarea>
+                    </div>
+                </div>
+                
+                <!-- Gönder Butonu -->
+                <button type="submit" class="btn btn-success w-100 rounded-3 py-2.5 fw-bold shadow-sm">
+                    <i class="bi bi-send-fill me-2"></i> Mesajı Güvenli Gönder
+                </button>
+                
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+@model WebProgramlama.Models.Product
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="pt-3 pb-2 mb-4 border-bottom">
+    <h2 class="fw-bold text-dark mb-0">Yeni Ürün Ekle</h2>
+    <small class="text-muted">Kataloğa dahil etmek istediğiniz ürün bilgilerini girin</small>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <form action="/Product/Create" method="post">
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Adı</label>
+                    <input type="text" name="Name" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: Kablosuz Oyuncu Kulaklığı" required>
+                </div>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Kategori</label>
+                        <select name="Category" class="form-select form-select-lg bg-light border-0 rounded-3 fs-6">
+                            <option>Teknoloji</option>
+                            <option>Moda</option>
+                            <option>Ev & Yaşam</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-secondary small">Fiyat (₺)</label>
+                        <input type="number" name="Price" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-secondary small">Stok Adedi</label>
+                        <input type="number" name="Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Görsel URL</label>
+                    <input type="url" name="ImageUrl" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="https://images.unsplash.com/...">
+                    <div class="form-text text-muted small">İnternetten kopyaladığınız resim adresini buraya yapıştırabilirsiniz.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Açıklaması</label>
+                    <textarea name="Description" class="form-control bg-light border-0 rounded-3 fs-6" rows="4" placeholder="Ürünün öne çıkan özelliklerini yazın..." required></textarea>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/Product/Index" class="btn btn-light rounded-3 px-4 fw-bold text-secondary">İptal Et</a>
+                    <button type="submit" class="btn btn-success rounded-3 px-4 fw-bold shadow-sm">
+                        <i class="bi bi-check-lg me-1"></i> Ürünü Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,87 @@
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8 shadow-lg rounded-4 overflow-hidden bg-white d-flex p-0">
+            
+            <div class="col-md-5 bg-success text-white p-5 d-none d-md-flex flex-column justify-content-center align-items-center text-center" 
+                 style="background: linear-gradient(135deg, #198754 0%, #157347 100%);">
+                <i class="bi bi-person-plus-fill display-1 mb-4 text-white-50"></i>
+                <h3 class="fw-bold">Aramıza Katıl!</h3>
+                <p class="text-white-50 small mt-2">Birkaç adımda profilini oluştur ve yönetim panelinin tüm yetkilerini anında kullanmaya başla.</p>
+            </div>
+
+            <div class="col-12 col-md-7 p-5">
+                <div class="mb-4">
+                    <h3 class="fw-bold text-dark">Yeni Hesap Oluştur</h3>
+                    <p class="text-muted small">Sisteme kayıt olmak için bilgilerinizi eksiksiz doldurun.</p>
+                </div>
+
+                <form action="/Product/Register" method="post" onsubmit="alert('Harika! Kayıt başarılı. Şimdi giriş yapabilirsin kanka.');">
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">Ad Soyad</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person"></i></span>
+                            <input type="text" name="name" class="form-control bg-light border-start-0 ps-0" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-bold">Yaş</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-calendar-event"></i></span>
+                                <input type="number" name="age" class="form-control bg-light border-start-0 ps-0" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-secondary small fw-bold">Şehir</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-geo-alt"></i></span>
+                                <input type="text" name="city" class="form-control bg-light border-start-0 ps-0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold d-block">Cinsiyet</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="gender" id="btnRadioErkek" value="Erkek" checked>
+                            <label class="btn btn-outline-secondary" for="btnRadioErkek"><i class="bi bi-gender-male me-1"></i> Erkek</label>
+
+                            <input type="radio" class="btn-check" name="gender" id="btnRadioKadin" value="Kadın">
+                            <label class="btn btn-outline-secondary" for="btnRadioKadin"><i class="bi bi-gender-female me-1"></i> Kadın</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">E-Posta Adresi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="email" class="form-control bg-light border-start-0 ps-0" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-secondary small fw-bold">Şifre oluştur</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-key"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-start-0 ps-0" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100 py-2.5 rounded-3 fw-bold shadow-sm mb-3">
+                        <i class="bi bi-check-circle me-2"></i> Kayıt İşlemini Tamamla
+                    </button>
+
+                    <div class="text-center">
+                        <span class="text-muted small">Zaten hesabın var mı? </span>
+                        <a href="/Product/Login" class="text-success small fw-bold text-decoration-none">Giriş Yap</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

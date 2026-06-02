@@ -1,0 +1,58 @@
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8 shadow-lg rounded-4 overflow-hidden bg-white d-flex p-0">
+            
+            <div class="col-md-5 bg-dark text-white p-5 d-none d-md-flex flex-column justify-content-center align-items-center text-center" 
+                 style="background: linear-gradient(135deg, #212529 0%, #343a40 100%);">
+                <i class="bi bi-shield-lock-fill display-1 mb-4 text-warning"></i>
+                <h3 class="fw-bold">Tekrar Hoş Geldin!</h3>
+                <p class="text-white-50 small mt-2">Sistemdeki ürünleri ve stok durumunu yönetmek için yönetim paneline giriş yap kanka.</p>
+            </div>
+
+            <div class="col-12 col-md-7 p-5">
+                <div class="mb-4">
+                    <h3 class="fw-bold text-dark">Giriş Yap</h3>
+                    <p class="text-muted small">Lütfen kurumsal e-posta ve şifrenizi giriniz.</p>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger d-flex align-items-center p-2 mb-3 small" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div>@ViewBag.Error</div>
+                    </div>
+                }
+
+                <form action="/Product/Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small fw-bold">E-Posta Adresi</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="email" class="form-control bg-light border-start-0 ps-0" placeholder="admin@arel.edu.tr" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-secondary small fw-bold">Şifre</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-key"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-start-0 ps-0" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 py-2.5 rounded-3 fw-bold shadow-sm mb-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Güvenli Giriş Yap
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <span class="text-muted small">Henüz bir hesabın yok mu? </span>
+                        <a href="/Product/Register" class="text-primary small fw-bold text-decoration-none">Hemen Kayıt Ol</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

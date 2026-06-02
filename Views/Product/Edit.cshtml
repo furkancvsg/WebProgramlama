@@ -1,0 +1,59 @@
+@model WebProgramlama.Models.Product
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="pt-3 pb-2 mb-4 border-bottom">
+    <h2 class="fw-bold text-dark mb-0"><i class="bi bi-pencil-square text-warning me-2"></i>Ürünü Düzenle</h2>
+    <small class="text-muted">#000@Model.Id ID'li ürünün bilgilerini güncelliyorsunuz</small>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <form action="/Product/Edit" method="post">
+                <!-- Hangi ürünü düzenlediğimizi anlamak için gizli ID alanı kanka -->
+                <input type="hidden" name="Id" value="@Model.Id" />
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Adı</label>
+                    <input type="text" name="Name" value="@Model.Name" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                </div>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Kategori</label>
+                        <select name="Category" class="form-select form-select-lg bg-light border-0 rounded-3 fs-6">
+                            <option selected="@(Model.Category == "Teknoloji")">Teknoloji</option>
+                            <option selected="@(Model.Category == "Moda")">Moda</option>
+                            <option selected="@(Model.Category == "Ev & Yaşam")">Ev & Yaşam</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-secondary small">Fiyat (₺)</label>
+                        <input type="number" name="Price" value="@Model.Price" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-secondary small">Stok Adedi</label>
+                        <input type="number" name="Stock" value="@Model.Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Görsel URL</label>
+                    <input type="url" name="ImageUrl" value="@Model.ImageUrl" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary small">Ürün Açıklaması</label>
+                    <textarea name="Description" class="form-control bg-light border-0 rounded-3 fs-6" rows="4" required>@Model.Description</textarea>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="/Product/Index" class="btn btn-light rounded-3 px-4 fw-bold text-secondary">İptal Et</a>
+                    <button type="submit" class="btn btn-warning rounded-3 px-4 fw-bold shadow-sm text-dark">
+                        <i class="bi bi-check-lg me-1"></i> Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

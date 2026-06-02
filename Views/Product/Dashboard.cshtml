@@ -1,0 +1,40 @@
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="pt-3 pb-2 mb-4 border-bottom d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="fw-bold text-dark mb-0">Yönetim Paneli</h2>
+        <small class="text-muted">Sistem genel durumu ve anlık mağaza özet istatistikleri</small>
+    </div>
+    <span class="badge bg-light text-dark shadow-sm border p-2">
+        <i class="bi bi-clock-history text-primary me-1"></i> Son Güncelleme: @DateTime.Now.ToString("HH:mm")
+    </span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 text-white h-100" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);">
+            <div class="card-body p-4">
+                <h6 class="text-white-50 text-uppercase fw-bold small mb-2">Toplam Ürün Çeşidi</h6>
+                <h2 class="display-5 fw-bold mb-0">@ViewBag.TotalProducts</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 text-white h-100" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+            <div class="card-body p-4">
+                <h6 class="text-white-50 text-uppercase fw-bold small mb-2">Toplam Portföy Değeri</h6>
+                <h2 class="display-5 fw-bold mb-0">₺@ViewBag.TotalPrice.ToString("N0")</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 text-white h-100" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+            <div class="card-body p-4">
+                <h6 class="text-white-50 text-uppercase fw-bold small mb-2">Kritik Stok Uyarıları</h6>
+                <h2 class="display-5 fw-bold mb-0">@ViewBag.CriticalStock</h2>
+            </div>
+        </div>
+    </div>
+</div>
