@@ -10,7 +10,6 @@
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <form action="/Product/Edit" method="post">
-                <!-- Hangi ürünü düzenlediğimizi anlamak için gizli ID alanı kanka -->
                 <input type="hidden" name="Id" value="@Model.Id" />
 
                 <div class="mb-4">
@@ -22,18 +21,37 @@
                     <div class="col-md-6">
                         <label class="form-label fw-bold text-secondary small">Kategori</label>
                         <select name="Category" class="form-select form-select-lg bg-light border-0 rounded-3 fs-6">
+                            <option selected="@(Model.Category == "Mutfak Eşyası")">Mutfak Eşyası</option>
                             <option selected="@(Model.Category == "Teknoloji")">Teknoloji</option>
-                            <option selected="@(Model.Category == "Moda")">Moda</option>
                             <option selected="@(Model.Category == "Ev & Yaşam")">Ev & Yaşam</option>
+                            <option selected="@(Model.Category == "Moda")">Moda</option>
                         </select>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-bold text-secondary small">Fiyat (₺)</label>
-                        <input type="number" name="Price" value="@Model.Price" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
-                    </div>
-                    <div class="col-md-3">
+                    <div class="col-md-6">
                         <label class="form-label fw-bold text-secondary small">Stok Adedi</label>
-                        <input type="number" name="Stock" value="@Model.Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                        <input type="number" name="Stock" value="@Model.Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" min="0" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Ürün Alış Fiyatı / Maliyet (₺)</label>
+                        <input type="number" step="0.01" name="PurchasePrice" value="@Model.PurchasePrice" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Kargo Gönderim Ücreti (₺)</label>
+                        <input type="number" step="0.01" name="CargoFee" value="@Model.CargoFee" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">KDV Oranı (%)</label>
+                        <input type="number" name="TaxRate" value="@Model.TaxRate" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Pazaryeri Komisyon Oranı (%)</label>
+                        <input type="number" name="CommissionRate" value="@Model.CommissionRate" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" min="0" max="99" required>
                     </div>
                 </div>
 

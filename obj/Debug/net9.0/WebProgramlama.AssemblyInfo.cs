@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebProgramlama")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0ef17bbc9ca4aeef354ab9e095078841a9de0764")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebProgramlama")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebProgramlama")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

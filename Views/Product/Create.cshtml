@@ -1,54 +1,74 @@
-@model WebProgramlama.Models.Product
 @{ Layout = "~/Views/Shared/_Layout.cshtml"; }
 
 <div class="pt-3 pb-2 mb-4 border-bottom">
-    <h2 class="fw-bold text-dark mb-0">Yeni Ürün Ekle</h2>
-    <small class="text-muted">Kataloğa dahil etmek istediğiniz ürün bilgilerini girin</small>
+    <h2 class="fw-bold text-dark mb-0">
+        <i class="bi bi-plus-circle-fill text-success me-2"></i>Yeni Ürün Girişi
+    </h2>
+    <small class="text-muted">Envantere dahil etmek istediğiniz ürünün maliyet ve stok parametrelerini girin kanka.</small>
 </div>
 
 <div class="row">
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
             <form action="/Product/Create" method="post">
+                
                 <div class="mb-4">
                     <label class="form-label fw-bold text-secondary small">Ürün Adı</label>
-                    <input type="text" name="Name" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: Kablosuz Oyuncu Kulaklığı" required>
+                    <input type="text" name="Name" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: Osmanlı Temalı Bakır Kahve Seti" required>
                 </div>
                 
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
                         <label class="form-label fw-bold text-secondary small">Kategori</label>
                         <select name="Category" class="form-select form-select-lg bg-light border-0 rounded-3 fs-6">
+                            <option>Mutfak Eşyası</option>
                             <option>Teknoloji</option>
-                            <option>Moda</option>
                             <option>Ev & Yaşam</option>
+                            <option>Moda</option>
                         </select>
                     </div>
-                    <div class="col-md-3">
-                        <label class="form-label fw-bold text-secondary small">Fiyat (₺)</label>
-                        <input type="number" name="Price" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0" required>
-                    </div>
-                    <div class="col-md-3">
+                    <div class="col-md-6">
                         <label class="form-label fw-bold text-secondary small">Stok Adedi</label>
-                        <input type="number" name="Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0" required>
+                        <input type="number" name="Stock" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: 150" min="0" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Ürün Alış Fiyatı / Maliyet (₺)</label>
+                        <input type="number" step="0.01" name="PurchasePrice" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0.00" min="0" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Kargo Gönderim Ücreti (₺)</label>
+                        <input type="number" step="0.01" name="CargoFee" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="0.00" min="0" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">KDV Oranı (%)</label>
+                        <input type="number" name="TaxRate" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: 20" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold text-secondary small">Pazaryeri Komisyon Oranı (%)</label>
+                        <input type="number" name="CommissionRate" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="Örn: 15" min="0" max="99" required>
                     </div>
                 </div>
 
                 <div class="mb-4">
                     <label class="form-label fw-bold text-secondary small">Ürün Görsel URL</label>
                     <input type="url" name="ImageUrl" class="form-control form-control-lg bg-light border-0 rounded-3 fs-6" placeholder="https://images.unsplash.com/...">
-                    <div class="form-text text-muted small">İnternetten kopyaladığınız resim adresini buraya yapıştırabilirsiniz.</div>
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label fw-bold text-secondary small">Ürün Açıklaması</label>
-                    <textarea name="Description" class="form-control bg-light border-0 rounded-3 fs-6" rows="4" placeholder="Ürünün öne çıkan özelliklerini yazın..." required></textarea>
+                    <label class="form-label fw-bold text-secondary small">Ürün Detay / Notlar</label>
+                    <textarea name="Description" class="form-control bg-light border-0 rounded-3 fs-6" rows="3" placeholder="Ürüne dair tedarik notları veya ek özellikleri yazın..." required></textarea>
                 </div>
 
-                <div class="d-flex gap-2 justify-content-end">
+                <div class="d-flex gap-2 justify-content-end border-top pt-3">
                     <a href="/Product/Index" class="btn btn-light rounded-3 px-4 fw-bold text-secondary">İptal Et</a>
                     <button type="submit" class="btn btn-success rounded-3 px-4 fw-bold shadow-sm">
-                        <i class="bi bi-check-lg me-1"></i> Ürünü Kaydet
+                        <i class="bi bi-save2 me-1"></i> Envantere Kaydet
                     </button>
                 </div>
             </form>

@@ -37,7 +37,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Product}/{action=Dashboard}/{id?}");
 
-// VERİ TABANINI VE VARSAYILAN ÜRÜNLERİ OTOMATİK OLUŞTURMA ALANI
+// VERI TABANINI VE VARSAYILAN ÜRÜNLERİ OTOMATİK OLUŞTURMA ALANI
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -46,9 +46,42 @@ using (var scope = app.Services.CreateScope())
     if (!db.Products.Any())
     {
         db.Products.AddRange(
-            new Product { Name = "Kablosuz Kulaklık", Category = "Teknoloji", Price = 1200, Stock = 50, Description = "Aktif gürültü engelleyici bluetooth kulaklık.", ImageUrl = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" },
-            new Product { Name = "Oyuncu Mouse", Category = "Teknoloji", Price = 850, Stock = 5, Description = "16000 DPI, RGB aydınlatmalı ergonomik mouse.", ImageUrl = "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500&q=80" },
-            new Product { Name = "Mekanik Klavye", Category = "Teknoloji", Price = 2450, Stock = 12, Description = "Blue switch, şık RGB modlarına sahip oyuncu klavyesi.", ImageUrl = "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&q=80" }
+            new Product 
+            { 
+                Name = "Osmanlı Taşlı Kahve Seti", 
+                Category = "Mutfak Eşyası", 
+                Description = "Özel işlemeli set", 
+                ImageUrl = "https://cdn03.ciceksepeti.com/cicek/kcm36644837-1/L/tas-islemeli-luks-turk-kahvesi-seti-bakir-cezveli-ahsap-kutulu-kcm36644837-580d07d7-1956-4882-b4d6-cd97cf3ab5e4.jpeg", 
+                Stock = 50,
+                PurchasePrice = 600.00m,
+                CargoFee = 100.00m,
+                TaxRate = 20.00m,
+                CommissionRate = 15.00m
+            },
+            new Product
+            { 
+                Name = "Osmanlı Zırhlı Kahve Seti", 
+                Category = "Mutfak Eşyası", 
+                Description = "Özel işlemeli set", 
+                ImageUrl = "https://cdn03.ciceksepeti.com/cicek/kcm45107064-1/L/ozel-ahsap-kutusunda-2-li-nostaljik-bakir-renk-turk-kahvesi-ve-cezve-takimi-kcm45107064-f483d62b-2e8e-4aec-8323-84eb4f4ca26b.jpeg", 
+                Stock = 5,
+                PurchasePrice = 370.00m,
+                CargoFee = 100.00m,
+                TaxRate = 20.00m,
+                CommissionRate = 15.00m
+            },
+            new Product
+            { 
+                Name = "Osmanlı Geleneksel Kahve Seti", 
+                Category = "Mutfak Eşyası", 
+                Description = "Özel işlemeli set", 
+                ImageUrl = "https://cdn03.ciceksepeti.com/cicek/kcm7790785-1/XL/luks-turk-kahvesi-seti-2-fincanli-bakir-cezveli-desenli-porselen-takim-kcm7790785-0f179a66-bfe3-4034-9563-5ea9cca87982.jpeg", 
+                Stock = 20,
+                PurchasePrice = 400.00m,
+                CargoFee = 100.00m,
+                TaxRate = 20.00m,
+                CommissionRate = 15.00m
+            }
         );
         db.SaveChanges();
     }

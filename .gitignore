@@ -1,0 +1,6 @@
+bin/
+obj/
+proje.db
+proje.db-journal
+*.user
+.vs/
